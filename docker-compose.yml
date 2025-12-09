@@ -1,0 +1,57 @@
+
+version: '3.9'
+
+services:
+  elasticsearch:
+    image: docker.artifactory.eu.scor.local/elasticsearch:9.2.1
+    container_name: elasticsearch
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - test_data:/usr/share/elasticsearch/data/
+      - ./elk/elasticsearch/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+    environment:
+      - discovery.type=single-node
+      - http.host=0.0.0.0
+      - transport.host=0.0.0.0
+      - cluster.name=elasticsearch
+      - bootstrap.memory_lock=true
+    networks:
+      - elk
+
+  kibana:
+    image: docker.artifactory.eu.scor.local/kibana:9.2.1
+    container_name: kibana
+    ports:
+      - "5601:5601"
+    volumes:
+      - ./elk/kibana/kibana.yml:/usr/share/kibana/config/kibana.yml
+      - ./elk/certs/scor-chain.pem:/usr/share/kibana/config/scor-chain.pem
+    environment:
+      - NODE_EXTRA_CA_CERTS=/usr/share/kibana/config/scor-chain.pem
+    networks:
+      - elk
+    depends_on:
+      - elasticsearch
+
+  apm-server:
+    image: docker.artifactory.eu.scor.local/apm/apm-server:9.2.1
+    container_name: apm-server
+    ports:
+      - "8200:8200"
+    volumes:
+      - ./elk/apm/apm-server.yml:/usr/share/apm-server/apm-server.yml
+    networks:
+      - elk
+    depends_on:
+      - elasticsearch
+
+networks:
+  elk:
+    driver: bridge
+
+volumes:
+  test_data:
+  ls_data:
+  kb_data:

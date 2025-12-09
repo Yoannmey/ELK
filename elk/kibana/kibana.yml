@@ -1,0 +1,21 @@
+server.host: "0.0.0.0"
+server.port: 5601
+
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+elasticsearch.ssl.verificationMode: certificate
+
+monitoring.ui.container.elasticsearch.enabled: true
+monitoring.ui.container.logstash.enabled: true
+
+elasticsearch.ssl.certificateAuthorities: ["/usr/share/kibana/config/scor-chain.pem"]
+
+elasticsearch.username: "kibana_system"
+elasticsearch.password: "KAWHk*bDld26a4KcEHd+"
+
+xpack.encryptedSavedObjects.encryptionKey: "9a792371766f758d5ef29655531430b4"
+xpack.reporting.encryptionKey: "6bc0e516f529cb6b4c9ded0e0eb28613"
+xpack.security.encryptionKey: "3db425e3a8e3ad41e32452c4c1b4ca21"
+
+xpack.apm.serviceMapEnabled: true
+
+
